@@ -1,0 +1,48 @@
+const displayedImage = document.querySelector(".displayed-img");
+const thumbBar = document.querySelector(".thumb-bar");
+
+const btn = document.querySelector("button");
+const overlay = document.querySelector(".overlay");
+
+const images = [
+  { filename: "pic1.jpg", alt: "にんげんの めの かくだい" },
+  { filename: "pic2.jpg", alt: "なみのような いわ" },
+  { filename: "pic3.jpg", alt: "むらさきと しろの はな" },
+  { filename: "pic4.jpg", alt: "こだいエジプトの へきが" },
+  { filename: "pic5.jpg", alt: "はっぱの うえの ちょう" },
+];
+
+const baseURL = "images/";
+
+function updateDisplayedImage(e) {
+  displayedImage.src = e.target.src;
+  displayedImage.alt = e.target.alt;
+}
+
+for (const image of images) {
+  const newImage = document.createElement("img");
+  newImage.src = `${baseURL}${image.filename}`;
+  newImage.alt = image.alt;
+  newImage.tabIndex = 0;
+  thumbBar.appendChild(newImage);
+
+  newImage.addEventListener("click", updateDisplayedImage);
+  newImage.addEventListener("keydown", (e) => {
+    if (e.code === "Enter") {
+      updateDisplayedImage(e);
+    }
+  });
+}
+
+btn.addEventListener("click", () => {
+  const btnClass = btn.getAttribute("class");
+  if (btnClass === "dark") {
+    btn.setAttribute("class", "light");
+    btn.textContent = "あかるく";
+    overlay.style.backgroundColor = "rgb(0 0 0 / 50%)";
+  } else {
+    btn.setAttribute("class", "dark");
+    btn.textContent = "くらく";
+    overlay.style.backgroundColor = "rgb(0 0 0 / 0%)";
+  }
+});
